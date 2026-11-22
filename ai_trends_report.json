@@ -1,33 +1,32 @@
 {
   "week": "2026-11-16",
-  "generated_at": "2026-11-20T16:13:30.866256",
+  "generated_at": "2026-11-22T18:34:16.213230",
   "summary": {
-    "total_items": 33,
-    "avg_score": 4.5,
+    "total_items": 31,
+    "avg_score": 4.6,
     "commercial_intent_items": 0,
     "top_category": "research",
-    "top_source": "TechCrunch AI",
+    "top_source": "Google DeepMind",
     "note": "Items flagged with \u26a0\ufe0f have commercial motivation. Filter them out for unbiased view."
   },
   "coverage_breakdown": {
     "by_source": {
       "Ars Technica AI": 4,
-      "TechCrunch AI": 5,
       "Google DeepMind": 5,
-      "Hacker News": 4,
+      "TechCrunch AI": 5,
+      "OpenAI": 5,
+      "Hacker News": 5,
       "Wired AI": 3,
-      "MIT Tech Review AI": 4,
-      "ArXiv AI": 3,
-      "OpenAI": 5
+      "MIT Tech Review AI": 4
     },
     "by_category": {
-      "tool_launch": 10,
-      "model_release": 3,
-      "pricing": 2,
-      "research": 11,
-      "regulation": 1,
-      "safety": 5,
-      "benchmark": 1
+      "tool_launch": 5,
+      "model_release": 4,
+      "safety": 6,
+      "research": 10,
+      "regulation": 3,
+      "benchmark": 2,
+      "pricing": 1
     }
   },
   "items": [
@@ -39,37 +38,17 @@
       "summary": "Word, Excel, and PowerPoint now live inside Copilot; always-on agents are next.",
       "cost_score": 2,
       "competitive_score": 5,
-      "expectation_score": 5,
-      "category": "tool_launch",
-      "reasoning": "Microsoft embedding Word, Excel, and PowerPoint inside Copilot, with always-on agents coming, directly targets the business-assistant space Meevo occupies. Copilot's distribution advantage is a major competitive threat. Business users will now expect deep document and productivity-suite integration and persistent agentic workflows from any work assistant.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 2,
-      "final_score": 9.0
-    },
-    {
-      "title": "Apple may be developing its own AI agent that runs your Mac",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/",
-      "date": "Fri, 20 Nov 2026 00:56:01 +0000",
-      "summary": "The iPhone maker appears to be building agents that can compete with the likes of Meta Muse, Instinct, Claude, and OpenAI Dots.",
-      "cost_score": 2,
-      "competitive_score": 4,
       "expectation_score": 4,
       "category": "tool_launch",
-      "reasoning": "An OS-level Apple agent that operates the Mac would compete directly with Claude-based agents and could commoditize desktop task automation for business users. Native integration and Apple's distribution would be a strong competitive advantage. It would raise user expectations that Meevo supports computer-use and cross-app actions, and it may push Anthropic to accelerate its agentic capabilities.",
+      "reasoning": "Microsoft now embeds Word, Excel, and PowerPoint directly in Copilot and plans always-on agents, which makes it a direct, distribution-advantaged competitor to Meevo for business AI assistance. Users will increasingly expect Meevo to work deeply with documents, spreadsheets, and presentations and to run persistent background agents. This doesn't change Claude API pricing, but it raises the capability bar Meevo has to match.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 0,
-      "final_score": 8.1
+      "days_old": 4,
+      "final_score": 8.0
     },
     {
       "title": "Introducing Gemini 4 Neon",
@@ -81,15 +60,75 @@
       "competitive_score": 4,
       "expectation_score": 3,
       "category": "model_release",
-      "reasoning": "No summary was provided, so this score relies on the title alone. A new Gemini 4 model from a major competitor could put pricing and capability pressure on Claude, and it may give competitors built on Gemini an edge. 'Neon' sounds like a named tier, possibly a lightweight or specialized variant, but this should be confirmed from the source before acting.",
+      "reasoning": "This appears to be a new Gemini 4 family model from a direct Claude competitor, which could pressure Anthropic on pricing or capabilities and strengthen Gemini-based rival assistants. No summary was provided, so the scores assume a general-purpose LLM release of unknown tier and should be revisited once specs, pricing, and benchmarks are reviewed.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": "Google",
         "note": null
       },
+      "days_old": 3,
+      "final_score": 7.6
+    },
+    {
+      "title": "Here are the top AI agents that can live in your text messages",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/11/21/all-the-ai-agents-that-can-live-in-your-text-messages/",
+      "date": "Sat, 21 Nov 2026 17:00:00 +0000",
+      "summary": "We created a list of the most notable AI agents that can live in your text messages, from general assistants to agents designed for families, travel, and work.",
+      "cost_score": 1,
+      "competitive_score": 4,
+      "expectation_score": 4,
+      "category": "tool_launch",
+      "reasoning": "A growing field of SMS- and messaging-based AI agents, including work-focused ones, competes directly with business assistant platforms like Meevo for users' attention and workflows. This list raises the visibility of those alternatives. Meevo users may increasingly expect to reach their assistant through text messages and other messaging channels, not just a dedicated app.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
       "days_old": 1,
-      "final_score": 8.0
+      "final_score": 7.2
+    },
+    {
+      "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced.",
+      "source": "Ars Technica AI",
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+      "date": "Fri, 20 Nov 2026 20:59:08 +0000",
+      "summary": "Test using prompts with unique, trackable secrets proves that data doesn't stay private.",
+      "cost_score": 2,
+      "competitive_score": 3,
+      "expectation_score": 4,
+      "category": "safety",
+      "reasoning": "Evidence that user prompt data leaks through the AI supply chain directly concerns platforms like Meevo, which pass sensitive business data to third-party model APIs. Customers will increasingly expect clear data-handling guarantees, zero-retention policies, and transparency about subprocessors. Meevo can differentiate if it shows strong privacy practices, but it is exposed if any part of its pipeline is implicated.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 1,
+      "final_score": 7.2
+    },
+    {
+      "title": "Hebbia sees improvements in financial research with GPT-6 Astra",
+      "source": "OpenAI",
+      "url": "https://openai.com/business/customer-stories/hebbia",
+      "date": "Fri, 20 Nov 2026 00:00:00 GMT",
+      "summary": "Hebbia tested GPT-6 Astra for financial research. Its prerelease evaluations found gains in source coverage, citation relevance, and presentation quality.",
+      "cost_score": 2,
+      "competitive_score": 4,
+      "expectation_score": 3,
+      "category": "model_release",
+      "reasoning": "This signals an upcoming next-generation OpenAI model with reported gains in citation quality and source coverage for business research. If it beats current Claude models, GPT-based competitors to Meevo gain an edge, and Anthropic may face pressure on pricing or release timing. Business users doing research tasks may come to expect better-cited, more comprehensive outputs.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": "OpenAI",
+        "note": null
+      },
+      "days_old": 2,
+      "final_score": 7.1
     },
     {
       "title": "Introducing Gemini 4 Hydrogen",
@@ -101,15 +140,15 @@
       "competitive_score": 4,
       "expectation_score": 3,
       "category": "model_release",
-      "reasoning": "No summary was provided, so this is scored from the title only. Another Gemini 4 variant suggests Google is releasing a broad tiered model family, which increases competitive pressure on Claude-based products in price and capability. Its exact positioning is unknown and should be verified.",
+      "reasoning": "This is another apparent Gemini 4 variant, which suggests Google is shipping a tiered model family that could compete with Claude across price and performance points. Without a summary, its positioning (lightweight, flagship, or specialized) is unknown, so these are provisional scores pending details on capabilities and pricing.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": "Google",
         "note": null
       },
-      "days_old": 7,
-      "final_score": 6.8
+      "days_old": 10,
+      "final_score": 6.7
     },
     {
       "title": "Gemini 4 Carbon is now available",
@@ -121,67 +160,47 @@
       "competitive_score": 4,
       "expectation_score": 3,
       "category": "model_release",
-      "reasoning": "'Now available' suggests general availability, which means competitors could deploy it in production right away. No summary was provided, so its capabilities and pricing are unknown. Together with the other Gemini 4 variants, it signals a significant competitive push worth monitoring closely.",
+      "reasoning": "General availability of a Gemini 4 model means competitors could use it in production now, which raises the practical competitive stakes compared with an announcement alone. No summary was provided, so the model's tier, pricing, and strengths are unknown and the scores should be updated after review.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": "Google",
         "note": null
       },
-      "days_old": 10,
+      "days_old": 12,
       "final_score": 6.7
     },
     {
-      "title": "Anthropic\u2019s 7 founders cashed out nearly $2B in record-breaking IPO",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/19/anthropics-7-founders-cashed-out-nearly-2b-in-record-breaking-ipo/",
-      "date": "Fri, 20 Nov 2026 00:43:50 +0000",
-      "summary": "At the upgraded $83/share IPO price, Anthropic's seven founders each pocketed $280 million, while the company nabbed nearly $105 billion.",
-      "cost_score": 3,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "pricing",
-      "reasoning": "As reported, a roughly $105B IPO raise would give Anthropic major capital for compute and model development, improving its long-term stability as Meevo's core provider. Public-market pressure could shift Anthropic's pricing, margins, or product priorities, so Meevo should watch for API pricing changes. The news creates no direct new customer expectations, and the competitive effect mainly reassures Meevo about its platform choice.",
+      "title": "Perplexity and Intelligence",
+      "source": "Hacker News",
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "date": "2026-11-22T17:06:27",
+      "summary": "Trending on HN (128 points, 66 comments)",
+      "cost_score": 2,
+      "competitive_score": 3,
+      "expectation_score": 2,
+      "category": "research",
+      "reasoning": "This is an OpenAI blog post, and from the title alone it is unclear whether it covers perplexity as a language-modeling metric or a relationship with Perplexity AI. Any OpenAI publication can signal a strategic or capability direction relevant to Claude-based platforms, so it warrants a moderate competitive score pending review of the content. Direct impact on Meevo's costs or customer expectations is likely limited unless it announces a product or partnership.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
-        "beneficiary": "Anthropic/Claude",
+        "beneficiary": null,
         "note": null
       },
       "days_old": 0,
-      "final_score": 5.6
+      "final_score": 6.2
     },
     {
-      "title": "Global stock markets slump as Anthropic's record IPO fails to stem AI sell-off",
+      "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
       "source": "Hacker News",
-      "url": "https://www.theguardian.com/business/2026/nov/20/global-stock-markets-slump-anthropic-ipo-ai-sell-off",
-      "date": "2026-11-20T13:29:59",
-      "summary": "Trending on HN (112 points, 88 comments)",
-      "cost_score": 3,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "pricing",
-      "reasoning": "This is market news, not a technical development, so 'pricing' is the closest category. As a public company, Anthropic may face investor pressure on margins, which could eventually affect API pricing, rate limits or product priorities that Meevo depends on. A broad AI sell-off also affects funding for Meevo and its competitors alike, but end users are unlikely to notice or change their expectations.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": "Anthropic/Claude",
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 5.6
-    },
-    {
-      "title": "Claude solves two open problems in the physics of black holes",
-      "source": "Hacker News",
-      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
-      "date": "2026-11-19T17:30:44",
-      "summary": "Trending on HN (524 points, 253 comments)",
+      "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
+      "date": "2026-11-22T08:57:34",
+      "summary": "Trending on HN (581 points, 652 comments)",
       "cost_score": 2,
       "competitive_score": 2,
       "expectation_score": 2,
-      "category": "research",
-      "reasoning": "This is a research showcase of Claude's advanced reasoning. It strengthens confidence in Meevo's core model and gives Meevo something to point to in marketing, rather than an advantage for competitors. It is unlikely to change API pricing directly. It may slightly raise user expectations for complex analytical reasoning, though frontier physics has little overlap with typical business assistant tasks.",
+      "category": "safety",
+      "reasoning": "Heavy HN engagement (581 points, 652 comments) suggests significant discussion of Anthropic's projected energy mix, which creates reputational and ESG exposure for Claude-dependent businesses. Sustainability-conscious enterprise customers may ask Meevo about the carbon footprint of its AI provider, and competitors with greener infrastructure claims could use this in positioning. Energy sourcing could also affect long-term compute costs, but near-term API pricing impact is unlikely.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
@@ -192,16 +211,16 @@
       "final_score": 5.5
     },
     {
-      "title": "Muse Is Unleashing a World of Pettiness on Instagram",
+      "title": "Banks Have Had It Up to Here With Your AI Agent",
       "source": "Wired AI",
-      "url": "https://www.wired.com/story/muse-is-unleashing-a-world-of-pettiness-on-instagram/",
-      "date": "Fri, 20 Nov 2026 12:00:00 +0000",
-      "summary": "Meta\u2019s AI assistant can track and unfollow Instagram users who don\u2019t follow you back\u2014and some people are taking full advantage.",
+      "url": "https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/",
+      "date": "Sun, 22 Nov 2026 11:00:00 +0000",
+      "summary": "Major US financial institutions are banning third-party bots from logging into your accounts\u2014and warning that any costly bot mistakes are strictly your problem.",
       "cost_score": 1,
       "competitive_score": 2,
       "expectation_score": 3,
-      "category": "tool_launch",
-      "reasoning": "Meta's Muse taking autonomous actions inside Instagram shows consumer assistants moving toward agentic, in-app task execution. That could raise user expectations for social media management and automation features in business assistants like Meevo. Its consumer focus limits the direct competitive threat.",
+      "category": "regulation",
+      "reasoning": "Banks banning third-party agent logins and shifting liability to users limits a class of agentic financial workflows for every assistant platform, so no competitor is singled out. Meevo should not build on credential-based bank access and should rely on sanctioned APIs and human-in-the-loop approvals for financial actions. Customers may be confused or frustrated if they expected account automation, so clear messaging matters.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
@@ -212,56 +231,76 @@
       "final_score": 5.4
     },
     {
-      "title": "Meta\u2019s new Muse Charm device may cost $300",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/19/metas-new-muse-charm-device-may-cost-300/",
-      "date": "Thu, 19 Nov 2026 21:58:06 +0000",
-      "summary": "Meta hasn't denied the reporting from The Information, saying only that it will \"have more to share soon\" about its upcoming AI wearable.",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 2,
-      "category": "tool_launch",
-      "reasoning": "This is a consumer AI wearable from Meta with no impact on Claude API costs or capabilities. It slightly expands Meta's Muse ecosystem as an ambient assistant alternative, but it targets consumers rather than businesses. It may modestly raise expectations for always-available, voice-first assistant access.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": "Meta",
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 4.8
-    },
-    {
-      "title": "The open-source movement wants Jensen Huang back",
+      "title": "The most misunderstood graph in AI just got a major update",
       "source": "MIT Tech Review AI",
-      "url": "https://www.technologyreview.com/2026/11/16/1148624/the-open-source-movement-wants-jensen-huang-back/",
-      "date": "Mon, 16 Nov 2026 18:38:47 +0000",
-      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first,\u00a0sign up here. On Friday, a petition to reinstate Jensen Huang as CEO of Nvidia began circulating on social media, and by Monday it listed some notable signatories, including Elon Musk and several influential Nvidia&#8230;",
+      "url": "https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/",
+      "date": "Fri, 20 Nov 2026 18:15:15 +0000",
+      "summary": "A new report from the AI evaluation nonprofit METR finds that some AI capabilities are continuing to improve along an exponential trajectory\u2014but it also indicates that models aren\u2019t quite as good at tasks that require judgment as they are at coding.\u00a0 The report is an update to the organization\u2019s time horizon plot, which was widely&#8230;",
       "cost_score": 2,
       "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "research",
-      "reasoning": "The petition implies a leadership change at Nvidia, the dominant AI compute supplier. Instability there could indirectly affect GPU supply, inference costs, and the open-source model ecosystem that competes with Claude-based products. The effect on Meevo is speculative and second-order, and customers won't expect anything from it directly.",
+      "expectation_score": 2,
+      "category": "benchmark",
+      "reasoning": "METR's updated time-horizon data suggests frontier models like Claude will keep gaining capability on long, autonomous tasks, which over time shapes what Meevo can offer. The finding that judgment-heavy tasks lag behind coding is a useful caution for a business assistant that handles ambiguous decisions. It has no immediate effect on pricing or competitive positioning, but it helps set realistic customer expectations.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 3,
-      "final_score": 4.3
+      "days_old": 2,
+      "final_score": 5.1
     },
     {
-      "title": "The fallout from Nvidia\u2019s Jensen Huang scandal continues",
+      "title": "The Outages Are Just Getting Started",
+      "source": "Wired AI",
+      "url": "https://www.wired.com/story/brace-yourself-for-years-of-outage-chaos/",
+      "date": "Sat, 21 Nov 2026 13:00:00 +0000",
+      "summary": "AI is forcing companies to patch their systems faster as attackers race to exploit newly discovered vulnerabilities. Welcome to internet outage hell.",
+      "cost_score": 2,
+      "competitive_score": 1,
+      "expectation_score": 2,
+      "category": "safety",
+      "reasoning": "AI-accelerated vulnerability discovery and faster patch cycles raise the risk of infrastructure outages, which could affect API availability, including dependencies Claude relies on. Meevo should plan for resilience through retries, fallbacks, and status communication. This is an industry-wide trend rather than a shift in competitive position or customer feature expectations.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 1,
+      "final_score": 4.6
+    },
+    {
+      "title": "How OpenAI\u2019s Performance Factory keeps ChatGPT fast",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+      "date": "Thu, 19 Nov 2026 08:00:00 GMT",
+      "summary": "Learn how OpenAI built the Performance Factory, a system of Codex-powered workflows that finds and fixes performance issues to help keep ChatGPT fast.",
+      "cost_score": 1,
+      "competitive_score": 2,
+      "expectation_score": 2,
+      "category": "research",
+      "reasoning": "This is an internal engineering post about using Codex-driven workflows to keep ChatGPT responsive. It slightly reinforces user expectations of low latency in AI assistants, which Meevo must match. It does not affect Claude API pricing or capabilities, though it hints at agentic coding practices Meevo's own team could adopt.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": "OpenAI",
+        "note": null
+      },
+      "days_old": 3,
+      "final_score": 4.2
+    },
+    {
+      "title": "Why data centers are at the center of the Big Tech backlash",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/podcast/the-fallout-from-nvidias-jensen-huang-scandal-continues/",
-      "date": "Fri, 20 Nov 2026 14:55:44 +0000",
-      "summary": "In the midst of dealing with the fallout from its ouster of CEO Jensen Huang, Nvidia delivered its latest earnings report this week, with healthy growth and promises that the good times will continue. At the same time, the chipmaker said it will stop selling its H200 chips in China, and it dismissed calls to [&#8230;]",
+      "url": "https://techcrunch.com/2026/11/22/why-data-centers-are-at-the-center-of-the-big-tech-backlash/",
+      "date": "Sun, 22 Nov 2026 18:08:43 +0000",
+      "summary": "Journalist Paris Marx unpacks his new book \"Hyperscale.\"",
       "cost_score": 2,
       "competitive_score": 1,
       "expectation_score": 1,
       "category": "regulation",
-      "reasoning": "Leadership turmoil at Nvidia and its halt of H200 sales to China could shift GPU supply and pricing, which might eventually affect Claude API costs. Strong earnings and growth guidance suggest little near-term disruption to compute availability. This gives competitors no direct advantage and creates no new customer expectations for Meevo.",
+      "reasoning": "Public and political backlash against data centers could raise compute costs for providers like Anthropic over time, which might eventually reach Claude API pricing. The effect is indirect and long-term, and it hits all AI providers similarly, so it gives competitors no advantage. Business customers are unlikely to change their expectations of Meevo because of it.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
@@ -272,56 +311,36 @@
       "final_score": 4.2
     },
     {
-      "title": "Training Language Models for Introspective Oversight",
-      "source": "ArXiv AI",
-      "url": "https://arxiv.org/abs/2611.23365",
-      "date": "Fri, 20 Nov 2026 00:00:00 -0500",
-      "summary": "arXiv:2611.23365v1 Announce Type: new \nAbstract: Language models increasingly exhibit behaviors that are difficult to detect in transcripts, such as reward hacking, deception, and sycophancy. Asking the assistant follow-up questions about its actions is unreliable, since models are generally not trained to report their own misbehavior. As a result, approaches to oversight typically involve querying external models. These face limitations: external transcript monitoring operates only on visible m",
-      "cost_score": 2,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "safety",
-      "reasoning": "Training models to self-report misbehavior such as sycophancy or reward hacking could eventually make Claude more reliable and transparent, which would modestly benefit Meevo's trustworthiness. It is early-stage research with no product availability, so there is no competitive shift or customer expectation yet. Worth monitoring in case Anthropic adopts similar techniques.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 4.2
-    },
-    {
-      "title": "Where the Tokens Go: Heat, Entropy and Error in Agentic Coding",
-      "source": "ArXiv AI",
-      "url": "https://arxiv.org/abs/2611.23375",
-      "date": "Fri, 20 Nov 2026 00:00:00 -0500",
-      "summary": "arXiv:2611.23375v1 Announce Type: new \nAbstract: Coding agents are billed by the token, yet software engineering says nothing about what a token actually buys. Here we introduce a theory of software thermodynamics. The theory draws analogues from classical and stochastic thermodynamics, extends them, and applies them to modern agentic coding. We count the tokens an agent generates as its cost and divide that cost into work and heat. The test suite acts as a software Maxwell's daemon that judges ",
-      "cost_score": 2,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "research",
-      "reasoning": "The paper offers a framework for analyzing which tokens in agentic workflows do useful work and which are waste. That is conceptually relevant to Meevo's token-based costs and could inform efficiency optimization of agent loops. It is academic and coding-focused, with no direct pricing, competitive, or user-facing implications.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 4.2
-    },
-    {
-      "title": "Six AI-powered gadgets that could make your home office smarter",
+      "title": "A tale of two Nvidias",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/20/6-ai-powered-gadgets-that-could-make-your-home-office-smarter/",
-      "date": "Fri, 20 Nov 2026 14:00:00 +0000",
-      "summary": "From notetakers to webcams, here are six AI-powered gadgets to upgrade your workspace.",
+      "url": "https://techcrunch.com/2026/11/21/a-tale-of-two-nvidias/",
+      "date": "Sat, 21 Nov 2026 21:07:42 +0000",
+      "summary": "We got two very different pictures of Nvidia \u2014  the company\u2019s latest earnings report vs. the tech executives loudly calling for Jensen Huang\u2019s return.",
+      "cost_score": 2,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "pricing",
+      "reasoning": "The piece covers Nvidia's earnings and debate over its leadership. Nvidia's health and strategy influence GPU supply and pricing, which indirectly affect inference costs for Anthropic and, eventually, Claude API pricing. There is no near-term competitive or customer-facing effect for Meevo.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 0,
+      "final_score": 4.2
+    },
+    {
+      "title": "Signal restricts mobile screenshots as it confronts \u2018existential threat\u2019 of AI surveillance",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/",
+      "date": "Sat, 21 Nov 2026 21:37:10 +0000",
+      "summary": "Signal is limiting users' ability to take screenshots in both its Android and iOS apps.",
       "cost_score": 1,
       "competitive_score": 1,
       "expectation_score": 2,
-      "category": "tool_launch",
-      "reasoning": "This is a consumer hardware roundup with no bearing on Claude API pricing or capabilities. AI notetaker gadgets overlap slightly with business assistant use cases like meeting summaries. Some users may expect Meevo to integrate with such devices, but the effect is minor.",
+      "category": "safety",
+      "reasoning": "This reflects growing concern about AI tools capturing and processing private communications, which could shape how business users view assistants that read their messages or screens. It has no effect on Claude API costs or capabilities. It may modestly raise expectations for clear privacy controls and data-handling transparency in Meevo.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
@@ -330,126 +349,6 @@
       },
       "days_old": 0,
       "final_score": 4.1
-    },
-    {
-      "title": "How OpenAI's Performance Factory keeps ChatGPT fast",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-      "date": "Thu, 19 Nov 2026 08:00:00 GMT",
-      "summary": "Learn how OpenAI built the Performance Factory, a system of Codex-powered workflows that finds and fixes performance issues to help keep ChatGPT fast.",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "research",
-      "reasoning": "This is an engineering blog about OpenAI's internal Codex-powered workflows for optimizing ChatGPT performance. It does not change Claude API pricing or capabilities. It may slightly raise baseline expectations for assistant responsiveness, but it is not a customer-facing feature Meevo users would ask for.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": "OpenAI",
-        "note": null
-      },
-      "days_old": 1,
-      "final_score": 4.0
-    },
-    {
-      "title": "Deploying Daybreak Red",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/learn/deploying-daybreak-red",
-      "date": "Thu, 19 Nov 2026 00:00:00 GMT",
-      "summary": "Explore a reference architecture for supervised security investigations with Daybreak Red, including safety controls, setup, and monitoring.",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "tool_launch",
-      "reasoning": "Daybreak Red appears to be an OpenAI enterprise offering for supervised offensive security investigations, aimed at security teams. It strengthens OpenAI's position in specialized enterprise security but sits outside Meevo's general business-assistant market. Meevo users are unlikely to expect red-team security tooling from Meevo.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 1,
-      "final_score": 4.0
-    },
-    {
-      "title": "See PR scans in action",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/learn/pr-scans-demo",
-      "date": "Thu, 19 Nov 2026 00:00:00 GMT",
-      "summary": "Watch a walkthrough of PR scans and see how the presenter reviews scan results in a pull request workflow.",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "tool_launch",
-      "reasoning": "This is a demo of automated security scanning on pull requests, a developer-focused feature. It extends OpenAI's developer tooling ecosystem but has little bearing on Claude API costs or on business-assistant customers. Meevo's users are unlikely to be running code review workflows inside the platform.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 1,
-      "final_score": 4.0
-    },
-    {
-      "title": "Explore the Codex Security Plugin",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/learn/codex-security-plugin-demo",
-      "date": "Thu, 19 Nov 2026 00:00:00 GMT",
-      "summary": "Watch a demo of the Codex Security Plugin and see the workflow in action, from getting started to reviewing the results shown in the recording.",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "tool_launch",
-      "reasoning": "This demo of a Codex security plugin shows OpenAI expanding Codex into security workflows, which competes mainly with Claude Code rather than with business assistants. It has minimal effect on Claude API pricing or capabilities. Meevo customers would not expect code security plugin support.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 1,
-      "final_score": 4.0
-    },
-    {
-      "title": "Get started with Daybreak Blue",
-      "source": "OpenAI",
-      "url": "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
-      "date": "Thu, 19 Nov 2026 00:00:00 GMT",
-      "summary": "Watch a walkthrough of onboarding to Daybreak Blue, with a closer look at the setup experience and how to get started.",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "tool_launch",
-      "reasoning": "This onboarding walkthrough covers Daybreak Blue, which appears to be OpenAI's defensive security offering for enterprise security operations. It signals OpenAI pushing deeper into vertical enterprise security, a market Meevo does not target. It is unlikely to shape Meevo users' expectations or affect Claude API economics.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 1,
-      "final_score": 4.0
-    },
-    {
-      "title": "Genie 4 is now available",
-      "source": "Google DeepMind",
-      "url": "https://deepmind.google/blog/genie-4-is-now-available/",
-      "date": "Wed, 18 Nov 2026 18:13:42 +0000",
-      "summary": "",
-      "cost_score": 1,
-      "competitive_score": 2,
-      "expectation_score": 1,
-      "category": "tool_launch",
-      "reasoning": "Earlier Genie releases were world models that generate interactive environments, which have little to do with business assistant workflows. No summary was provided, so this assumes Genie 4 continues that line. It is unlikely to affect Claude API economics or what Meevo users expect.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 1,
-      "final_score": 4.0
     },
     {
       "title": "Grok Build coding agent leaks oodles of confidential info, some belonging to SpaceXSI",
@@ -461,15 +360,155 @@
       "competitive_score": 2,
       "expectation_score": 3,
       "category": "safety",
-      "reasoning": "A major security failure in xAI's coding agent weakens a competitor and does not affect Claude API pricing or capabilities. It will likely make business customers expect stronger data isolation and default-private deployments from AI platforms. Meevo can position its security practices as a differentiator.",
+      "reasoning": "A security failure exposing 35,000 apps at a competing agent platform is a modest competitive opening for Meevo to stress its security posture and Anthropic's safety reputation. Business customers will expect stronger guarantees around data isolation, access controls, and secure defaults for anything agents build or deploy. It has no direct effect on Claude API cost or capability.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 9,
+      "days_old": 11,
       "final_score": 3.9
+    },
+    {
+      "title": "Combatting adversarial distillation",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/combatting-adversarial-distillation",
+      "date": "Fri, 20 Nov 2026 10:00:00 GMT",
+      "summary": "OpenAI\u2019s layered approach to adversarial distillation combines model training, safeguards, detection, and enforcement to protect against capability extraction.",
+      "cost_score": 1,
+      "competitive_score": 2,
+      "expectation_score": 1,
+      "category": "safety",
+      "reasoning": "OpenAI describes how it defends against capability extraction from its models. This may signal industry-wide tightening of API terms that could eventually affect how Anthropic monitors usage, but it has no direct effect on Meevo's costs or features. It is invisible to end users.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 2,
+      "final_score": 3.8
+    },
+    {
+      "title": "Perplexity and Intelligence",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/perplexity-and-intelligence",
+      "date": "Sun, 22 Nov 2026 00:00:00 GMT",
+      "summary": "How perplexity measures progress in AI models, and why it could help developers establish a shared approach to evaluating emerging capabilities.",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "research",
+      "reasoning": "This is a conceptual piece on using perplexity as a shared metric for model progress. It does not change Claude API pricing or capabilities, gives competitors no product advantage, and Meevo's business users won't expect anything from it.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 0,
+      "final_score": 3.5
+    },
+    {
+      "title": "Show HN: I built a game where you are an LLM's subagent",
+      "source": "Hacker News",
+      "url": "https://github.com/gulivan/worker755",
+      "date": "2026-11-22T13:56:58",
+      "summary": "Trending on HN (158 points, 39 comments)",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "tool_launch",
+      "reasoning": "This hobbyist game uses agent/subagent architecture as its premise, reflecting growing mainstream awareness of multi-agent patterns. It is a novelty project with no business application, competitive threat, or effect on the Claude API. It may be loosely interesting as a signal of developer interest in agent orchestration.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 0,
+      "final_score": 3.5
+    },
+    {
+      "title": "Muru \u2013 AI-assisted Rust server for Python apps by mod_WSGI's creator",
+      "source": "Hacker News",
+      "url": "https://simonwillison.net/2026/Nov/21/muru/",
+      "date": "2026-11-22T09:57:01",
+      "summary": "Trending on HN (53 points, 8 comments)",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "tool_launch",
+      "reasoning": "This is a developer infrastructure tool (a Rust-based Python app server) built with AI assistance, and it is notable mainly as an example of AI-assisted software development. It does not affect Claude API costs, does not strengthen business-assistant competitors, and is not something Meevo users would expect to see supported.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 0,
+      "final_score": 3.5
+    },
+    {
+      "title": "The Mythology of Conscious AI",
+      "source": "Hacker News",
+      "url": "https://www.noemamag.com/the-mythology-of-conscious-ai/",
+      "date": "2026-11-22T02:10:02",
+      "summary": "Trending on HN (134 points, 377 comments)",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "research",
+      "reasoning": "This is a philosophical essay on whether AI can be conscious. It has no bearing on Claude API pricing or capabilities and gives competitors no product advantage. High HN engagement shows public interest in the debate, but it won't change what Meevo's business users expect from an AI assistant.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 0,
+      "final_score": 3.5
+    },
+    {
+      "title": "Genie 4 is now available",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/genie-4-is-now-available/",
+      "date": "Wed, 18 Nov 2026 18:13:42 +0000",
+      "summary": "",
+      "cost_score": 1,
+      "competitive_score": 2,
+      "expectation_score": 1,
+      "category": "tool_launch",
+      "reasoning": "The Genie line has focused on generative interactive environments and world models, not business text or agent workflows. That makes it largely tangential to Meevo's core use case. No summary was provided, so the scores assume Genie 4 continues that direction.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 4,
+      "final_score": 3.4
+    },
+    {
+      "title": "Is selling an AI version of your face to this microdrama startup the future of Hollywood?",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood/",
+      "date": "Sat, 21 Nov 2026 16:00:00 +0000",
+      "summary": "An actor has licensed his face to a microdrama startup \u2014 in a trend that's already popular in China. Experts question the long-term consequences if this becomes a trend in Hollywood, too.",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "regulation",
+      "reasoning": "Licensing AI likenesses for entertainment content is unrelated to Meevo's business assistant use case. It does not affect Claude API costs or capabilities, and it gives competitors no edge. Meevo customers will not expect any related features.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 1,
+      "final_score": 3.3
     },
     {
       "title": "The AI Hype Index: AI is everywhere",
@@ -481,7 +520,47 @@
       "competitive_score": 1,
       "expectation_score": 2,
       "category": "research",
-      "reasoning": "This is a general commentary roundup of AI's spread across consumer life, not a concrete development affecting Claude API pricing or capabilities. It reflects rising baseline user familiarity with AI, which slightly increases ambient expectations. There is no direct competitive or cost implication for Meevo.",
+      "reasoning": "This is a general cultural commentary piece with no concrete technical, pricing, or product developments. It reflects growing consumer exposure to AI, which may modestly raise baseline expectations for AI features. It is not actionable for Meevo.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 4,
+      "final_score": 3.3
+    },
+    {
+      "title": "Cops Are Pushing Extremely Corny \u2018Grand Theft Auto 6\u2019 Slop",
+      "source": "Wired AI",
+      "url": "https://www.wired.com/story/cops-are-being-extremely-corny-about-gta-vi/",
+      "date": "Fri, 20 Nov 2026 23:24:02 +0000",
+      "summary": "The blockbuster game makes no secret of its contempt for law enforcement. Real police departments using it to recruit new members and scold the public apparently didn\u2019t get the memo.",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "research",
+      "reasoning": "This is cultural commentary on police departments using GTA 6 imagery in their messaging, and it is unrelated to the AI industry. It has no bearing on Claude API pricing or capabilities, competitors, or Meevo user expectations. No category fits well, so 'research' is assigned only as a placeholder.",
+      "commercial_intent": {
+        "has_commercial_intent": false,
+        "severity": "low",
+        "beneficiary": null,
+        "note": null
+      },
+      "days_old": 1,
+      "final_score": 3.3
+    },
+    {
+      "title": "Can AI help scientists identify promising drug candidates?",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-medchembench",
+      "date": "Fri, 20 Nov 2026 00:00:00 GMT",
+      "summary": "MedChemBench evaluates how well AI models interpret molecular structures, reason from experimental evidence, and select compounds in early drug discovery.",
+      "cost_score": 1,
+      "competitive_score": 1,
+      "expectation_score": 1,
+      "category": "benchmark",
+      "reasoning": "MedChemBench is a specialized benchmark for drug discovery, which is far from Meevo's general business assistant use cases. It has no bearing on Claude API economics, and Meevo users won't expect this capability.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
@@ -489,107 +568,27 @@
         "note": null
       },
       "days_old": 2,
-      "final_score": 3.7
+      "final_score": 3.1
     },
     {
-      "title": "Regular Tech Bros Are Worried About Honeypots",
-      "source": "Wired AI",
-      "url": "https://www.wired.com/story/regular-tech-bros-are-worried-about-honeypots/",
-      "date": "Fri, 20 Nov 2026 11:00:00 +0000",
-      "summary": "The Jensen Huang scandal is the latest fuel for dating anxieties among newly rich and powerful tech workers.",
-      "cost_score": 1,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "safety",
-      "reasoning": "This is a cultural and lifestyle story about tech-industry dating anxieties tied to a scandal. It has no relevance to Claude API capabilities, competitors, or what Meevo customers expect from the product.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 3.5
-    },
-    {
-      "title": "This 16-Year-Old Founded an AI Missile Startup. He\u2019s Targeting \u2018Cost per Kill\u2019",
-      "source": "Wired AI",
-      "url": "https://www.wired.com/story/henrijs-dandzbergs-polemos-missiles-ai-warfare/",
-      "date": "Fri, 20 Nov 2026 07:00:00 +0000",
-      "summary": "Henrijs Dandzbergs dropped out of high school to join startup accelerator Y Combinator. With a new breed of missile, he wants to make killing as efficient as possible for the US and its military allies.",
-      "cost_score": 1,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "safety",
-      "reasoning": "This is a defense-sector startup profile with no connection to Claude API pricing, capabilities, or the business-assistant market. It poses no competitive threat and creates no feature expectations for Meevo users. None of the categories fit well; 'safety' is the closest because of the ethical concerns around military AI.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 3.5
-    },
-    {
-      "title": "Human-AI Mutualism Is Unstable under Capability Asymmetry",
-      "source": "ArXiv AI",
-      "url": "https://arxiv.org/abs/2611.23322",
-      "date": "Fri, 20 Nov 2026 00:00:00 -0500",
-      "summary": "arXiv:2611.23322v1 Announce Type: new \nAbstract: One hope for a good human future alongside advanced AI rests on enduring mutualism: humans and AI will need each other, so the relationship will stay good for both. We argue that this hope fails as AI capability grows. Bargaining guarantees each side only what it would get if bargaining failed. For humans, this can be less than they had before AI. In a simple game-theoretic model, humans stay as well off as before AI without alignment only while t",
-      "cost_score": 1,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "safety",
-      "reasoning": "This is a theoretical game-theory paper on long-term alignment and human-AI bargaining dynamics. It has no near-term effect on API costs, competitor products, or customer feature demands. At most it is background reading on alignment discourse.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 3.5
-    },
-    {
-      "title": "Anthropic employee claims general proof of the Riemann Hypothesis [pdf]",
-      "source": "Hacker News",
-      "url": "https://alpo.ge/remark.pdf",
-      "date": "2026-11-20T14:16:21",
-      "summary": "Trending on HN (877 points, 530 comments)",
+      "title": "This smell startup says its AI nose is as good as a human\u2019s",
+      "source": "MIT Tech Review AI",
+      "url": "https://www.technologyreview.com/2026/11/18/1148816/smell-startup-osmo-ai-nose-good-as-humans/",
+      "date": "Wed, 18 Nov 2026 10:20:30 +0000",
+      "summary": "In a lab near Newark Airport in New Jersey, a team of around 30 experienced human sniffers are slowly working their way through every odor on Earth. Their careful notes\u2014\u201cnutty,\u201d \u201cpeachy,\u201d \u201cmarine\u201d\u2014are cross-referenced with a chemical analysis to create a rich set of training data for what AI startup Osmo calls the world\u2019s first foundation&#8230;",
       "cost_score": 1,
       "competitive_score": 1,
       "expectation_score": 1,
       "category": "research",
-      "reasoning": "This is an unverified claim hosted on a non-Anthropic domain and is not an Anthropic research release or model capability announcement. Extraordinary claims like this are usually debunked, and the HN engagement likely reflects skepticism and curiosity rather than validation. It has no bearing on Claude API pricing, capabilities, competition, or customer expectations unless it is independently verified and tied to Claude.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": "Anthropic/Claude",
-        "note": null
-      },
-      "days_old": 0,
-      "final_score": 3.5
-    },
-    {
-      "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-      "source": "Hacker News",
-      "url": "https://architectlabs.com/blog/frostbite",
-      "date": "2026-11-20T10:01:41",
-      "summary": "Trending on HN (410 points, 255 comments)",
-      "cost_score": 1,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "research",
-      "reasoning": "This is an AI-for-hardware-design result, and the title gives no sign that Claude was involved. Any effect on inference costs would be speculative and years away. It doesn't change Meevo's competitive position or what business users expect from an assistant.",
+      "reasoning": "Osmo's olfactory foundation model is a niche sensory-AI development unrelated to language models or business assistants. It has no bearing on Claude API cost or capability. It creates no competitive pressure and no customer expectations for Meevo.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 0,
-      "final_score": 3.5
+      "days_old": 4,
+      "final_score": 2.7
     },
     {
       "title": "SpaceX now fundamentally an \"infrastructure company,\" senior official says",
@@ -599,37 +598,17 @@
       "summary": "\"Grok analyzing the same video is 99.9 percent perfect.\"",
       "cost_score": 1,
       "competitive_score": 2,
-      "expectation_score": 2,
-      "category": "benchmark",
-      "reasoning": "This is mostly about SpaceX corporate strategy, with an unverified claim about Grok's video analysis accuracy. It slightly raises the profile of Grok's multimodal capabilities, which some business users may compare against. It has no direct effect on Claude API costs.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 11,
-      "final_score": 3.3
-    },
-    {
-      "title": "This smell startup says its AI nose is as good as a human's",
-      "source": "MIT Tech Review AI",
-      "url": "https://www.technologyreview.com/2026/11/18/1148816/smell-startup-osmo-ai-nose-good-as-humans/",
-      "date": "Wed, 18 Nov 2026 10:20:30 +0000",
-      "summary": "In a lab near Newark Airport in New Jersey, a team of around 30 experienced human sniffers are slowly working their way through every odor on Earth. Their careful notes\u2014\u201cnutty,\u201d \u201cpeachy,\u201d \u201cmarine\u201d\u2014are cross-referenced with a chemical analysis to create a rich set of training data for what AI startup Osmo calls the world\u2019s first foundation&#8230;",
-      "cost_score": 1,
-      "competitive_score": 1,
       "expectation_score": 1,
       "category": "research",
-      "reasoning": "Osmo's olfactory foundation model is a niche sensory-AI development unrelated to LLM-based business assistants. It doesn't affect Claude's pricing or capabilities, and it gives no advantage to business-assistant competitors. Meevo users would not expect smell-related features.",
+      "reasoning": "This is mainly corporate positioning, with a passing claim about Grok's video analysis accuracy. It signals that xAI's ecosystem is consolidating infrastructure, which is a long-term competitive consideration but not an immediate threat to Meevo. It has negligible effect on Claude pricing or on what Meevo customers expect.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 2,
-      "final_score": 3.1
+      "days_old": 13,
+      "final_score": 2.7
     },
     {
       "title": "Research Reports",
@@ -641,15 +620,15 @@
       "competitive_score": 1,
       "expectation_score": 1,
       "category": "research",
-      "reasoning": "This is an index page for MIT Tech Review research reports with no substantive news content. It has no discernible impact on Claude API costs, the competitive landscape, or customer expectations.",
+      "reasoning": "This is an index or landing page with no substantive content in the summary. There is no identifiable news to evaluate. It has no impact on any of Meevo's vectors.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 3,
-      "final_score": 2.9
+      "days_old": 5,
+      "final_score": 2.5
     },
     {
       "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
@@ -661,34 +640,14 @@
       "competitive_score": 1,
       "expectation_score": 1,
       "category": "research",
-      "reasoning": "This is domain-specific genomics research with no direct link to general-purpose LLM APIs or business assistant use cases. It is notable as scientific progress but does not affect Claude pricing, Meevo's competitive position, or customer expectations.",
+      "reasoning": "This is specialized scientific research on genomics and disease prediction with no direct bearing on Claude API pricing or business assistant capabilities. Meevo users are unlikely to expect any related functionality.",
       "commercial_intent": {
         "has_commercial_intent": false,
         "severity": "low",
         "beneficiary": null,
         "note": null
       },
-      "days_old": 9,
-      "final_score": 2.0
-    },
-    {
-      "title": "Could potential AI clones of GTA VI force a quicker official port?",
-      "source": "Ars Technica AI",
-      "url": "https://arstechnica.com/gaming/2026/11/could-potential-ai-clones-of-gta-vi-force-a-quicker-official-port/",
-      "date": "Fri, 06 Nov 2026 16:19:12 +0000",
-      "summary": "A former Rockstar tech director thinks the developer is facing new time pressures.",
-      "cost_score": 1,
-      "competitive_score": 1,
-      "expectation_score": 1,
-      "category": "research",
-      "reasoning": "This is gaming-industry speculation about AI-generated clones and release timing. It has no bearing on Claude API pricing, the competitive landscape for business assistants, or Meevo user expectations.",
-      "commercial_intent": {
-        "has_commercial_intent": false,
-        "severity": "low",
-        "beneficiary": null,
-        "note": null
-      },
-      "days_old": 13,
+      "days_old": 11,
       "final_score": 2.0
     }
   ]
