@@ -14,6 +14,7 @@ from typing import Optional, List
 import requests
 import anthropic
 import feedparser
+from bs4 import BeautifulSoup
 
 # Configuration
 # Verified working feeds (checked directly with feedparser). Anthropic has no
@@ -31,6 +32,13 @@ SOURCES = {
         "ArXiv AI": ("http://arxiv.org/rss/cs.AI", 3),
     }
 }
+
+# Anthropic/Claude has no RSS feed, but this Intercom-hosted page is the
+# single most direct signal of Meevo's core dependency changing. It's a
+# single long page with every historical entry, so we scrape + date-filter
+# to this week's window rather than relying on a feed.
+CLAUDE_RELEASE_NOTES_URL = "https://support.claude.com/en/articles/12138966-release-notes"
+RELEASE_NOTES_LOOKBACK_DAYS = 10
 
 client = anthropic.Anthropic()
 
@@ -62,6 +70,76 @@ def fetch_rss_feeds() -> List[dict]:
         except Exception as e:
             print(f"⚠️  Error fetching {source_name}: {str(e)}")
             continue
+
+    return items
+
+
+def fetch_claude_release_notes() -> List[dict]:
+    """
+    Scrape Anthropic's Claude release notes page (no RSS feed exists).
+    The page lists every historical entry under H2 month / H3 date headings,
+    so this parses the whole page and keeps only entries from the last
+    RELEASE_NOTES_LOOKBACK_DAYS days.
+    """
+    items = []
+
+    try:
+        response = requests.get(
+            CLAUDE_RELEASE_NOTES_URL,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=15,
+        )
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        body = soup.find("article", class_=lambda c: c and "DocsArticleBody_body" in c)
+        if body is None:
+            body = soup.find("div", attrs={"data-hc-section": "body"})
+        if body is None:
+            print("⚠️  Could not find release notes article body, skipping")
+            return items
+
+        cutoff = datetime.now(timezone.utc) - timedelta(days=RELEASE_NOTES_LOOKBACK_DAYS)
+        current_date_str = None
+        current_anchor = None
+        entry_index_for_date = 0
+        pending_title = None
+
+        for el in body.find_all(["h2", "h3", "p"]):
+            if el.name == "h3":
+                current_date_str = el.get_text(strip=True)
+                current_anchor = el.get("id") or current_date_str
+                entry_index_for_date = 0
+                pending_title = None
+            elif el.name == "h2":
+                pending_title = None
+            elif el.name == "p":
+                text = el.get_text(strip=True)
+                if not text:
+                    continue
+                bold = el.find("b")
+                # A title paragraph is a single bold run with no other content
+                if bold and bold.get_text(strip=True) == text:
+                    pending_title = text
+                    continue
+                if pending_title and current_date_str:
+                    entry_date = parse_item_date(current_date_str)
+                    if entry_date and entry_date >= cutoff:
+                        # Multiple entries can share one date heading, so the
+                        # URL (used for dedup) needs a per-entry suffix, not
+                        # just the shared page URL or date anchor.
+                        entry_index_for_date += 1
+                        items.append({
+                            "title": pending_title,
+                            "source": "Claude Release Notes",
+                            "url": f"{CLAUDE_RELEASE_NOTES_URL}#{current_anchor}-{entry_index_for_date}",
+                            "date": entry_date.isoformat(),
+                            "summary": text[:500],
+                        })
+                    pending_title = None  # only the first paragraph is the summary
+
+    except Exception as e:
+        print(f"⚠️  Error fetching Claude release notes: {str(e)}")
 
     return items
 
@@ -263,12 +341,15 @@ def extract_beneficiary(title: str, source: str) -> Optional[str]:
 
 def parse_item_date(date_str: str) -> Optional[datetime]:
     """
-    Parse a date string from RSS (RFC 822, e.g. 'Mon, 16 Nov 2026 11:39:31 +0000')
-    or ISO 8601 (e.g. '2026-11-16T11:39:31+00:00'). Returns a timezone-aware
-    datetime, or None if it can't be parsed.
+    Parse a date string from RSS (RFC 822, e.g. 'Mon, 16 Nov 2026 11:39:31 +0000'),
+    ISO 8601 (e.g. '2026-11-16T11:39:31+00:00'), or a plain 'Month DD, YYYY'
+    heading (e.g. 'November 30, 2026', as used on the Claude release notes
+    page). Returns a timezone-aware datetime, or None if it can't be parsed.
     """
     if not date_str:
         return None
+
+    date_str = date_str.strip()
 
     # Try RFC 822 first (standard RSS pubDate format)
     try:
@@ -285,6 +366,13 @@ def parse_item_date(date_str: str) -> Optional[datetime]:
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt
+    except ValueError:
+        pass
+
+    # Fall back to a plain "Month DD, YYYY" heading
+    try:
+        dt = datetime.strptime(date_str, "%B %d, %Y")
+        return dt.replace(tzinfo=timezone.utc)
     except ValueError:
         return None
 
@@ -393,9 +481,10 @@ def main():
     print("📡 Collecting data from sources...")
     rss_items = fetch_rss_feeds()
     hn_items = fetch_hacker_news_trending()
+    claude_release_items = fetch_claude_release_notes()
 
-    all_items = rss_items + hn_items
-    print(f"  Found {len(rss_items)} RSS items + {len(hn_items)} HN items")
+    all_items = rss_items + hn_items + claude_release_items
+    print(f"  Found {len(rss_items)} RSS items + {len(hn_items)} HN items + {len(claude_release_items)} Claude release notes")
 
     # Deduplicate
     unique_items = deduplicate_items(all_items)
