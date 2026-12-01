@@ -40,6 +40,13 @@ SOURCES = {
 CLAUDE_RELEASE_NOTES_URL = "https://support.claude.com/en/articles/12138966-release-notes"
 RELEASE_NOTES_LOOKBACK_DAYS = 10
 
+# Releasebot aggregates Anthropic's surfaces that have no feed of their own:
+# Claude Code's GitHub changelog, the Claude Developer Platform release notes
+# (API-facing, the most relevant to Meevo), and Anthropic's research/product
+# posts. It has no public feed either (the RSS button is client-rendered),
+# so this scrapes the same way as the Claude release notes page.
+RELEASEBOT_ANTHROPIC_URL = "https://releasebot.io/updates/anthropic"
+
 client = anthropic.Anthropic()
 
 def fetch_rss_feeds() -> List[dict]:
@@ -140,6 +147,87 @@ def fetch_claude_release_notes() -> List[dict]:
 
     except Exception as e:
         print(f"⚠️  Error fetching Claude release notes: {str(e)}")
+
+    return items
+
+
+def fetch_releasebot_anthropic() -> List[dict]:
+    """
+    Scrape Releasebot's Anthropic page, which aggregates Claude Code's
+    GitHub changelog, Claude Developer Platform release notes, and
+    Anthropic research/product posts - none of which have their own feed.
+    Only the ~17 most recent entries are server-rendered (older ones load
+    via JS on scroll), which conveniently matches our lookback window.
+    """
+    items = []
+
+    try:
+        response = requests.get(
+            RELEASEBOT_ANTHROPIC_URL,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=15,
+        )
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        entries = soup.find_all("li", class_=lambda c: c and "py-6" in c)
+
+        cutoff = datetime.now(timezone.utc) - timedelta(days=RELEASE_NOTES_LOOKBACK_DAYS)
+
+        for li in entries:
+            h2 = li.find("h2")
+            title = h2.get_text(strip=True) if h2 else None
+            if not title:
+                continue  # skip promo/CTA list items, which have no title
+
+            # Original source link - skip entries with none (Releasebot's own
+            # generic fallbacks), and skip ones pointing at the release notes
+            # page we already scrape directly via fetch_claude_release_notes().
+            source_url = None
+            for a in li.find_all("a"):
+                if "Original source" in a.get_text(" ", strip=True):
+                    source_url = a.get("href")
+                    break
+            if not source_url or "12138966-release-notes" in source_url:
+                continue
+
+            # Date: prefer "Date parsed from source", else Releasebot's own
+            # "First seen" date (some sources, like a GitHub changelog, carry
+            # no parseable date of their own).
+            date_text = None
+            tooltip_ul = li.find("ul", class_="list-none")
+            if tooltip_ul:
+                tooltip_text = tooltip_ul.get_text(" ", strip=True)
+                m = re.search(r"Date parsed from source:\s*([A-Za-z]+ \d{1,2}, \d{4})", tooltip_text)
+                if not m:
+                    m = re.search(r"First seen by Releasebot:\s*([A-Za-z]+ \d{1,2}, \d{4})", tooltip_text)
+                if m:
+                    date_text = m.group(1)
+
+            entry_date = parse_item_date(date_text) if date_text else None
+            if not entry_date or entry_date < cutoff:
+                continue
+
+            product_p = li.find("p", class_=lambda c: c and "text-ink/70" in c)
+            product_name = None
+            if product_p:
+                first_a = product_p.find("a")
+                if first_a:
+                    product_name = first_a.get_text(strip=True)
+
+            summary_p = li.find("p", class_=lambda c: c and "bg-black/5" in c)
+            summary = summary_p.get_text(strip=True) if summary_p else ""
+
+            items.append({
+                "title": title,
+                "source": f"Releasebot: {product_name}" if product_name else "Releasebot: Anthropic",
+                "url": source_url,
+                "date": entry_date.isoformat(),
+                "summary": summary[:500],
+            })
+
+    except Exception as e:
+        print(f"⚠️  Error fetching Releasebot Anthropic page: {str(e)}")
 
     return items
 
@@ -342,9 +430,10 @@ def extract_beneficiary(title: str, source: str) -> Optional[str]:
 def parse_item_date(date_str: str) -> Optional[datetime]:
     """
     Parse a date string from RSS (RFC 822, e.g. 'Mon, 16 Nov 2026 11:39:31 +0000'),
-    ISO 8601 (e.g. '2026-11-16T11:39:31+00:00'), or a plain 'Month DD, YYYY'
-    heading (e.g. 'November 30, 2026', as used on the Claude release notes
-    page). Returns a timezone-aware datetime, or None if it can't be parsed.
+    ISO 8601 (e.g. '2026-11-16T11:39:31+00:00'), a plain 'Month DD, YYYY' heading
+    (e.g. 'November 30, 2026', as used on the Claude release notes page), or the
+    abbreviated 'Mon DD, YYYY' form (e.g. 'Nov 25, 2026', as used by Releasebot).
+    Returns a timezone-aware datetime, or None if it can't be parsed.
     """
     if not date_str:
         return None
@@ -369,12 +458,15 @@ def parse_item_date(date_str: str) -> Optional[datetime]:
     except ValueError:
         pass
 
-    # Fall back to a plain "Month DD, YYYY" heading
-    try:
-        dt = datetime.strptime(date_str, "%B %d, %Y")
-        return dt.replace(tzinfo=timezone.utc)
-    except ValueError:
-        return None
+    # Fall back to plain "Month DD, YYYY" or "Mon DD, YYYY" headings
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            dt = datetime.strptime(date_str, fmt)
+            return dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+
+    return None
 
 
 def calculate_days_old(item: dict) -> int:
@@ -482,9 +574,11 @@ def main():
     rss_items = fetch_rss_feeds()
     hn_items = fetch_hacker_news_trending()
     claude_release_items = fetch_claude_release_notes()
+    releasebot_items = fetch_releasebot_anthropic()
 
-    all_items = rss_items + hn_items + claude_release_items
-    print(f"  Found {len(rss_items)} RSS items + {len(hn_items)} HN items + {len(claude_release_items)} Claude release notes")
+    all_items = rss_items + hn_items + claude_release_items + releasebot_items
+    print(f"  Found {len(rss_items)} RSS items + {len(hn_items)} HN items + "
+          f"{len(claude_release_items)} Claude release notes + {len(releasebot_items)} Releasebot items")
 
     # Deduplicate
     unique_items = deduplicate_items(all_items)
